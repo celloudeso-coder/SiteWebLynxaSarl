@@ -159,7 +159,7 @@ const Header = () => {
               iconPosition="left"
               className="invisible" // Rendre le bouton invisible
             >
-              Get Quote
+              Demander un devis
             </Button>
           </div>
 
@@ -211,7 +211,7 @@ const Header = () => {
                 iconPosition="left"
                 className="invisible"
               >
-                Get Quote
+                Demander un devis
               </Button>
             </div>
           </nav>
