@@ -184,7 +184,7 @@ INSERT INTO team_members (sort_order, name, role, image_url, expertise, descript
    'Experte en solutions digitales, Lamarana coordonne les projets web et assure une qualité d''exécution irréprochable.',
    '["Gestion de +15 projets web", "Certifiée Google Project Management", "Mentor femmes tech Guinée"]',
    '{"linkedin": "#"}'),
-  (4, 'Bandiougou Keita', 'Head of Network Services', '/keita.jpg',
+  (4, 'Bandiougou Keita', 'Co-gérant', '/keita.jpg',
    '["Cisco", "Cybersécurité", "Infrastructure Cloud", "VMware"]',
    'Architecte réseau chevronné, Bandiougou conçoit des infrastructures fiables qui connectent les organisations guinéennes au monde.',
    '["Certifié CCNP", "Déploiement réseau pour +10 entreprises", "Expert sécurité périmétrique"]',

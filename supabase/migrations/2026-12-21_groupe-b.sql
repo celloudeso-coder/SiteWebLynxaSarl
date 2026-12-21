@@ -140,6 +140,37 @@ END
 $$;
 
 -- ---------------------------------------------------------------------
+-- Point 11. Titres de l'équipe (team_members.role), décision de Cellou du
+-- 2026-12-21. Aucun autre titre n'est touché. Chaque nom doit exister
+-- exactement une fois, orthographe comprise : sinon le script refuse.
+-- ---------------------------------------------------------------------
+DO $$
+DECLARE
+  t record;
+  n integer;
+  cur text;
+BEGIN
+  FOR t IN
+    SELECT * FROM (VALUES
+      ('Mohamed Dembélé',  'Responsable Marketing et Commercial'),
+      ('Bandiougou Keita', 'Co-gérant')
+    ) AS v(member_name, new_role)
+  LOOP
+    SELECT count(*), max(role) INTO n, cur FROM public.team_members WHERE name = t.member_name;
+    IF n <> 1 THEN
+      RAISE EXCEPTION '11. team_members « % » : % ligne(s) au lieu de 1 (nom absent ou orthographié autrement). Rien n''est appliqué.', t.member_name, n;
+    END IF;
+    IF cur IS NOT DISTINCT FROM t.new_role THEN
+      RAISE NOTICE '11. % : titre déjà « % »', t.member_name, t.new_role;
+    ELSE
+      UPDATE public.team_members SET role = t.new_role, updated_at = now() WHERE name = t.member_name;
+      RAISE NOTICE '11. % : « % » devient « % »', t.member_name, cur, t.new_role;
+    END IF;
+  END LOOP;
+END
+$$;
+
+-- ---------------------------------------------------------------------
 -- Contrôle après application (lecture seule, dans la même transaction).
 -- ---------------------------------------------------------------------
 SELECT key,
@@ -154,5 +185,10 @@ ORDER BY key;
 SELECT title, description
 FROM public.trust_security_items
 WHERE title ILIKE '%Hébergement%' OR description ILIKE '%Francfort%';
+
+SELECT name, role
+FROM public.team_members
+WHERE name IN ('Mohamed Dembélé', 'Bandiougou Keita')
+ORDER BY name;
 
 COMMIT;
