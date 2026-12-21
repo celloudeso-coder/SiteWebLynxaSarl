@@ -9,7 +9,8 @@
 --
 -- Tout s'exécute dans une seule transaction. Chaque bloc vérifie ce qu'il
 -- modifie et lève une exception sinon : en cas d'erreur, rien n'est
--- appliqué. Relancé après succès, le script ne modifie plus rien.
+-- appliqué. NE PAS RELANCER après succès : les blocs protégés par l'ancien
+-- texte (point 7 notamment) le refuseraient, et rien ne serait écrit.
 --
 -- Après application : cliquer sur « Publier les modifications » dans
 -- l'admin, sinon le site prérendu garde les anciennes valeurs.
@@ -110,6 +111,35 @@ END
 $$;
 
 -- ---------------------------------------------------------------------
+-- Point 7. /partnership, section « Sécurité & Protection des données »
+-- (table trust_security_items, lue par TrustSignals.jsx). Textes fournis
+-- par Cellou le 2026-12-21. L'UPDATE ne touche que la ligne qui porte
+-- EXACTEMENT l'ancien titre et l'ancien texte, et refuse de s'exécuter s'il
+-- n'en trouve pas exactement une (déjà corrigée, ou texte retouché depuis).
+--
+-- La carte « Corrections incluses après livraison » n'est PAS en base :
+-- elle est écrite dans le code (TrustSignals.jsx), corrigée dans le même
+-- commit que ce bloc.
+-- ---------------------------------------------------------------------
+DO $$
+DECLARE
+  n integer;
+BEGIN
+  UPDATE public.trust_security_items
+  SET title       = 'Hébergement chez des prestataires reconnus',
+      description = 'Vos données sont hébergées chez des fournisseurs d''infrastructure reconnus. Leur emplacement est précisé dans votre contrat.',
+      updated_at  = now()
+  WHERE title       = 'Hébergement dans l''Union européenne'
+    AND description = 'Vos données sont stockées sur une infrastructure située à Francfort, en Allemagne, soumise au cadre réglementaire européen.';
+  GET DIAGNOSTICS n = ROW_COUNT;
+  IF n <> 1 THEN
+    RAISE EXCEPTION '7. trust_security_items « Hébergement dans l''Union européenne » : % ligne(s) portant l''ancien texte au lieu de 1. Rien n''est appliqué.', n;
+  END IF;
+  RAISE NOTICE '7. trust_security_items : carte hébergement corrigée';
+END
+$$;
+
+-- ---------------------------------------------------------------------
 -- Contrôle après application (lecture seule, dans la même transaction).
 -- ---------------------------------------------------------------------
 SELECT key,
@@ -120,5 +150,9 @@ SELECT key,
 FROM public.site_settings
 WHERE key IN ('contact', 'office_details')
 ORDER BY key;
+
+SELECT title, description
+FROM public.trust_security_items
+WHERE title ILIKE '%Hébergement%' OR description ILIKE '%Francfort%';
 
 COMMIT;

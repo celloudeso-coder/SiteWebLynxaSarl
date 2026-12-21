@@ -130,8 +130,9 @@ const TrustSignals = () => {
           Corrections incluses après livraison
         </h3>
         <p className="text-lg mb-7 opacity-90 max-w-2xl mx-auto">
-          Pendant 30 jours après la livraison, nous corrigeons sans frais les anomalies
-          constatées par rapport à ce qui a été convenu dans votre devis. Les demandes
+          Après la livraison, nous corrigeons sans frais, selon les termes de votre
+          contrat, les anomalies constatées par rapport à ce qui a été convenu dans
+          votre devis. Les demandes
           d'évolution ou de nouvelles fonctionnalités font l'objet d'un devis séparé.
         </p>
         <motion.a
