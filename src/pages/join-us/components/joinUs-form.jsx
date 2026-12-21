@@ -19,13 +19,12 @@ const EMAILJS_JOINUS = {
 
 const NOT_PROVIDED = "Non renseigné";
 
-const GENDERS      = [{ value: "male", label: "Homme" }, { value: "female", label: "Femme" }, { value: "other", label: "Autre" }];
 const EDUCATIONS   = [{ value: "highschool", label: "Lycée / Baccalauréat" }, { value: "bachelor", label: "Licence" }, { value: "master", label: "Master" }, { value: "phd", label: "Doctorat" }, { value: "other", label: "Autre" }];
 const CONTRACTS    = [{ value: "internship", label: "Stage" }, { value: "part-time", label: "Temps partiel" }, { value: "full-time", label: "Temps plein" }, { value: "freelance", label: "Freelance" }];
 const AVAILABILITIES = [{ value: "immediate", label: "Immédiate" }, { value: "1month", label: "Dans 1 mois" }, { value: "3months", label: "Dans 3 mois" }];
 
 const EMPTY = {
-  name: "", email: "", phone: "", address: "", gender: "", age: "",
+  name: "", email: "", phone: "", address: "",
   education: "", position: "", experience: "", contractType: "",
   availability: "", motivation: "", cv: null, motivationLetter: null,
 };
@@ -48,7 +47,7 @@ async function uploadFile(file, folder) {
   return data.path;
 }
 
-const FIELD_ORDER = ["name", "email", "phone", "gender", "education", "position", "contractType", "cv", "motivation"];
+const FIELD_ORDER = ["name", "email", "phone", "education", "position", "contractType", "cv", "motivation"];
 
 const JoinUsForm = () => {
   const [form, setForm]         = useState(EMPTY);
@@ -88,7 +87,6 @@ const JoinUsForm = () => {
     if (!form.email.trim())   e.email    = "L'adresse e-mail est requise.";
     else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = "E-mail invalide.";
     if (!form.phone.trim())   e.phone    = "Le téléphone est requis.";
-    if (!form.gender)         e.gender   = "Veuillez sélectionner votre genre.";
     if (!form.education)      e.education = "Veuillez sélectionner votre niveau.";
     if (!form.position.trim()) e.position = "Veuillez indiquer le poste souhaité.";
     if (!form.contractType)   e.contractType = "Veuillez choisir un type de contrat.";
@@ -144,8 +142,6 @@ const JoinUsForm = () => {
         email:         form.email,
         phone:         form.phone,
         address:       form.address,
-        gender:        form.gender,
-        age:           form.age,
         education:     form.education,
         position:      form.position,
         experience:    form.experience,
@@ -184,8 +180,6 @@ const JoinUsForm = () => {
             email:         form.email,
             phone:         form.phone,
             address:       form.address.trim() || NOT_PROVIDED,
-            gender:        labelOf(GENDERS, form.gender),
-            age:           form.age ? `${form.age} ans` : NOT_PROVIDED,
             education:     labelOf(EDUCATIONS, form.education),
             position:      form.position,
             experience:    form.experience !== "" ? `${form.experience} an(s)` : NOT_PROVIDED,
@@ -378,7 +372,6 @@ const JoinUsForm = () => {
                 { field: "email",   label: "Adresse email",   type: "email",  ph: "vous@exemple.com",        req: true,  autoComplete: "email" },
                 { field: "phone",   label: "Téléphone",       type: "tel",    ph: "+224 XXX XXX XXX",        req: true,  autoComplete: "tel" },
                 { field: "address", label: "Adresse",         type: "text",   ph: "Quartier, Conakry",       req: false, autoComplete: "address-level2" },
-                { field: "age",     label: "Âge",             type: "number", ph: "25",                      req: false, autoComplete: "off" },
               ].map((f) => {
                 const id = `join-${f.field}`;
                 const errorId = `${id}-error`;
@@ -406,27 +399,6 @@ const JoinUsForm = () => {
                 </div>
                 );
               })}
-              <div>
-                <label htmlFor="join-gender" className="block text-sm font-medium text-secondary mb-1.5">
-                  Genre <span className="text-red-500">*</span>
-                </label>
-                <select
-                  id="join-gender"
-                  name="gender"
-                  value={form.gender}
-                  onChange={(e) => set("gender", e.target.value)}
-                  className={sel}
-                  required
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.gender)}
-                  aria-describedby={errors.gender ? "join-gender-error" : undefined}
-                  ref={fieldRefs.gender}
-                >
-                  <option value="">Sélectionner…</option>
-                  {GENDERS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-                {errors.gender && <p id="join-gender-error" role="alert" className="mt-1 text-xs text-red-500">{errors.gender}</p>}
-              </div>
             </div>
           </div>
 
