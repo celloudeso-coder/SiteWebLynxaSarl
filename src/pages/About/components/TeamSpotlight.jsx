@@ -5,7 +5,7 @@ import Icon from "../../../components/AppIcon";
 import SectionLoadError from "../../../components/SectionLoadError";
 import { useTeamMembers } from "../../../hooks/useContent";
 
-// Une icône LinkedIn n'est affichée que pour une vraie adresse web : le
+// Une icône LinkedIn ou GitHub n'est affichée que pour une vraie adresse web : le
 // CMS contient des valeurs de remplissage comme "#", qui donnaient une icône
 // cliquable menant nulle part.
 function realUrl(value) {
@@ -240,9 +240,9 @@ const TeamSpotlight = () => {
                         <Icon name="Linkedin" size={14} />
                       </a>
                     )}
-                    {(member.social_links?.github || member.social?.github) && (
+                    {realUrl(member.social_links?.github || member.social?.github) && (
                       <a
-                        href={member.social_links?.github || member.social?.github}
+                        href={realUrl(member.social_links?.github || member.social?.github)}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${member.name} sur GitHub`}
