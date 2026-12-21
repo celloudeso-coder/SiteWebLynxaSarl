@@ -4,12 +4,12 @@ import { Link } from "react-router-dom";
 import Icon from "../../../components/AppIcon";
 import { useHeroSection } from "../../../hooks/useContent";
 
-// Alignées sur les mêmes chiffres que le tableau de bord d'impact de
-// l'accueil (src/pages/Home/components/MetricsDashboard.jsx) : pas de "taux
-// de réussite" à 98%, cette mesure n'est pas mesurable en l'état.
+// Alignées sur l'accueil (src/pages/Home/components/DeliveredSection.jsx) :
+// trois réalisations publiées, trois secteurs. « Réalisations » et non
+// « plateformes » : le logiciel de caisse d'AS SPA n'en est pas une.
 const STATS = [
-  { icon: "Rocket",   label: "Plateformes livrées",  value: "4"    },
-  { icon: "Building2", label: "Secteurs couverts",    value: "4"    },
+  { icon: "Rocket",   label: "Réalisations publiées", value: "3"    },
+  { icon: "Building2", label: "Secteurs couverts",    value: "3"    },
   { icon: "Sparkles", label: "Produit en production", value: "1"    },
   { icon: "Clock",    label: "Réponse",               value: "48h ouvrables" },
 ];
