@@ -40,7 +40,6 @@ const PAGE_CONFIGS = {
       { label: "Histoire Fondateur", desc: "Story du fondateur — éditable via CMS",        icon: Sparkles,      link: "/admin/about-content", cms: true  },
       { label: "Valeurs",            desc: "Valeurs de l'entreprise — éditables via CMS",  icon: Sparkles,      link: "/admin/about-content", cms: true  },
       { label: "Pourquoi Guinée ?",  desc: "Avantages Guinée — éditable via CMS",          icon: Sparkles,      link: "/admin/about-content", cms: true  },
-      { label: "Vision et feuille de route",   desc: "Feuille de route — éditable via CMS",          icon: Sparkles,      link: "/admin/about-content", cms: true  },
     ],
   },
   services: {

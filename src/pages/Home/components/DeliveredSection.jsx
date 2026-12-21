@@ -5,7 +5,7 @@ import Icon from "../../../components/AppIcon";
 // Faits vérifiables, sans compteur : remplace l'ancien « Tableau de bord
 // d'impact » et ses chiffres (textes validés, à ne pas reformuler).
 const DELIVERED = [
-  "Quatre organisations accompagnées : recherche publique, sport et bien être, conseil aux entreprises, commerce de détail.",
+  "Trois réalisations publiées : sport et bien-être, conseil aux entreprises, commerce de détail.",
   "KONTA, notre logiciel de comptabilité SYSCOHADA, est en production chez son premier client payant.",
   "Nous assurons l'hébergement et la maintenance des sites que nous livrons, sur abonnement.",
 ];

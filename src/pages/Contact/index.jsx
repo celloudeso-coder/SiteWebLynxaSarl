@@ -6,6 +6,7 @@ import QuickConnectCards from "./components/QuickConnectCards";
 import ContactForm from "./components/ContactForm";
 import SocialConnect from "./components/SocialConnect";
 import { useSiteSettings } from "../../hooks/useContent";
+import { OPENING_HOURS } from "../../data/office";
 
 const ContactMultiChannelConnection = () => {
   const { data: settings } = useSiteSettings();
@@ -79,22 +80,13 @@ const ContactMultiChannelConnection = () => {
                       {contact.email || "contact@lynxatech.com"}
                     </a>
                   </div>
-                  {/* <div>Quartier Almamya, Conakry</div> */}
                 </div>
               </div>
 
               <div>
                 <h4 className="font-semibold mb-4">Heures d'Ouverture</h4>
                 <div className="space-y-2 text-sm text-white/80">
-                  {contact.hours ? (
-                    <div>{contact.hours}</div>
-                  ) : (
-                    <>
-                      <div>Lun-Ven: 8h-18h</div>
-                      <div>Samedi: 9h-14h</div>
-                    </>
-                  )}
-                  <div>Dimanche: Fermé</div>
+                  <div>{contact.hours || OPENING_HOURS}</div>
                   <div className="text-primary">GMT+0 (Heure de Guinée)</div>
                 </div>
               </div>

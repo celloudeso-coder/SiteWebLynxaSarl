@@ -5,6 +5,15 @@ import Icon from "../../../components/AppIcon";
 import SectionLoadError from "../../../components/SectionLoadError";
 import { useTeamMembers } from "../../../hooks/useContent";
 
+// Une icône LinkedIn ou GitHub n'est affichée que pour une vraie adresse web : le
+// CMS contient des valeurs de remplissage comme "#", qui donnaient une icône
+// cliquable menant nulle part.
+function realUrl(value) {
+  if (typeof value !== "string") return null;
+  const url = value.trim();
+  return /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(url) ? url : null;
+}
+
 const SkeletonCard = () => (
   <div className="bg-gray-50 rounded-2xl p-6 animate-pulse space-y-4 flex-shrink-0 w-[280px] snap-start">
     <div className="-mx-6 -mt-6 aspect-[4/5] bg-gray-200 rounded-t-2xl" />
@@ -219,9 +228,9 @@ const TeamSpotlight = () => {
 
                   {/* Social links */}
                   <div className="flex justify-center gap-2 pt-2 border-t border-gray-100">
-                    {(member.social_links?.linkedin || member.social?.linkedin) && (
+                    {realUrl(member.social_links?.linkedin || member.social?.linkedin) && (
                       <a
-                        href={member.social_links?.linkedin || member.social?.linkedin}
+                        href={realUrl(member.social_links?.linkedin || member.social?.linkedin)}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${member.name} sur LinkedIn`}
@@ -231,9 +240,9 @@ const TeamSpotlight = () => {
                         <Icon name="Linkedin" size={14} />
                       </a>
                     )}
-                    {(member.social_links?.github || member.social?.github) && (
+                    {realUrl(member.social_links?.github || member.social?.github) && (
                       <a
-                        href={member.social_links?.github || member.social?.github}
+                        href={realUrl(member.social_links?.github || member.social?.github)}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${member.name} sur GitHub`}

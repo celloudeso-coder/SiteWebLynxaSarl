@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS site_settings (
 
 -- Données initiales
 INSERT INTO site_settings (key, value) VALUES
-  ('contact', '{"phone": "+224 614 666 680", "email": "contact@lynxatech.com", "address": "Conakry, République de Guinée", "hours": "Lun-Ven 8h-18h, Sam 9h-14h"}'),
+  ('contact', '{"phone": "+224 614 666 680", "email": "contact@lynxatech.com", "address": "Conakry, République de Guinée", "hours": "Lundi à vendredi 8h30-17h30, samedi 9h-13h"}'),
   ('social', '{"linkedin": "https://linkedin.com/company/lynxatech", "twitter": "https://twitter.com/LynxaTechGuinea", "facebook": "https://facebook.com/LynxaTechGuinea"}'),
   ('company', '{"name": "Lynxa Tech Guinea", "tagline": "Innovation Sans Frontières", "description": "Construire l''avenir technologique de la Guinée vers le monde."}')
 ON CONFLICT (key) DO NOTHING;
@@ -184,7 +184,7 @@ INSERT INTO team_members (sort_order, name, role, image_url, expertise, descript
    'Experte en solutions digitales, Lamarana coordonne les projets web et assure une qualité d''exécution irréprochable.',
    '["Gestion de +15 projets web", "Certifiée Google Project Management", "Mentor femmes tech Guinée"]',
    '{"linkedin": "#"}'),
-  (4, 'Bandiougou Keita', 'Head of Network Services', '/keita.jpg',
+  (4, 'Bandiougou Keita', 'Co-gérant', '/keita.jpg',
    '["Cisco", "Cybersécurité", "Infrastructure Cloud", "VMware"]',
    'Architecte réseau chevronné, Bandiougou conçoit des infrastructures fiables qui connectent les organisations guinéennes au monde.',
    '["Certifié CCNP", "Déploiement réseau pour +10 entreprises", "Expert sécurité périmétrique"]',
@@ -673,12 +673,9 @@ CREATE TABLE IF NOT EXISTS about_vision_pillars (
   description text DEFAULT '',
   updated_at timestamptz DEFAULT now()
 );
-INSERT INTO about_vision_pillars (sort_order, icon, title, description) VALUES
-  (1, 'Rocket',    'Leadership en Innovation',   'Devenir l''entreprise technologique la plus innovante d''Afrique.'),
-  (2, 'Users',     'Développement des Talents',  'Créer 1000+ emplois technologiques de qualité d''ici 2030.'),
-  (3, 'Building',  'Construction d''Écosystème', 'Établir des hubs technologiques qui nourrissent la prochaine génération.'),
-  (4, 'Handshake', 'Partenariats Globaux',       'Former des alliances stratégiques avec des géants technologiques internationaux.')
-ON CONFLICT DO NOTHING;
+-- Seed retiré le 2026-12-21 (décision de Cellou, lot groupe B) : le bloc
+-- « Vision 2030 » de /about n'existe plus et plus rien ne lit cette table.
+-- La table est conservée.
 ALTER TABLE about_vision_pillars ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "public_read" ON about_vision_pillars FOR SELECT USING (active = true);
 CREATE POLICY "admin_all"   ON about_vision_pillars FOR ALL TO authenticated USING (true) WITH CHECK (true);
@@ -704,25 +701,9 @@ CREATE TABLE IF NOT EXISTS about_roadmap_phases (
   color text DEFAULT 'bg-primary',
   updated_at timestamptz DEFAULT now()
 );
--- Horizons alignés sur la base de production (règle du seed égal à la base) :
--- la base porte 2026-2028, 2028-2029, 2029-2030, le seed disait un an plus tôt.
--- Vérifié champ par champ contre le dump du 2026-10-21 : seules les trois
--- dates divergeaient, titres, statuts, descriptions, objectifs et marchés
--- étaient déjà identiques.
-INSERT INTO about_roadmap_phases (sort_order, phase, timeline, title, status, status_color, description, goals, markets, icon, color) VALUES
-  (1, 'Phase 1', '2026 – 2028', 'Expansion en Afrique de l''Ouest', 'En cours',  'bg-primary/10 text-primary',
-   'Établir des partenariats stratégiques dans les principaux marchés d''Afrique de l''Ouest.',
-   '["Ouvrir des bureaux au Sénégal et en Côte d''Ivoire","S''associer à 10+ entreprises technologiques locales","Lancer des services en français et en anglais","Atteindre 100–500 clients régionaux et internationaux"]',
-   '["Sénégal","Côte d''Ivoire","Mali"]', 'MapPin', 'bg-primary'),
-  (2, 'Phase 2', '2028 – 2029', 'Présence Continentale',            'Planifiée', 'bg-yellow-50 text-yellow-600',
-   'S''étendre à travers l''Afrique, établissant Lynxa Tech comme un leader technologique panafricain.',
-   '["Entrer sur 5 nouveaux marchés africains","Lancer une plateforme d''intégration de mobile money","Établir des laboratoires d''innovation dans 3 pays","Atteindre 500+ clients continentaux"]',
-   '["Kenya","Nigeria","Ghana","Afrique du Sud","Maroc"]', 'Globe', 'bg-accent'),
-  (3, 'Phase 3', '2029 – 2030', 'Reconnaissance Globale',           'Vision',    'bg-gray-100 text-gray-500',
-   'Obtenir une reconnaissance internationale en tant qu''entreprise technologique leader d''Afrique.',
-   '["IPO ou opportunité d''acquisition majeure","Clients Fortune 500 à l''international","Prix internationaux d''innovation","1000+ employés à travers les continents"]',
-   '["Europe","Amérique du Nord","Asie","Moyen-Orient"]', 'Trophy', 'bg-success')
-ON CONFLICT DO NOTHING;
+-- Seed retiré le 2026-12-21 (décision de Cellou, lot groupe B) : la
+-- feuille de route n'est plus affichée et plus rien ne lit cette table.
+-- La table est conservée.
 ALTER TABLE about_roadmap_phases ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "public_read" ON about_roadmap_phases FOR SELECT USING (active = true);
 CREATE POLICY "admin_all"   ON about_roadmap_phases FOR ALL TO authenticated USING (true) WITH CHECK (true);
@@ -730,15 +711,16 @@ GRANT SELECT ON about_roadmap_phases TO anon;
 GRANT ALL    ON about_roadmap_phases TO authenticated;
 
 -- -------------------------------------------------------
--- 20. ABOUT — SITE SETTINGS seed (founder, ecosystem, impact)
+-- 20. ABOUT — SITE SETTINGS seed (founder, ecosystem)
 -- -------------------------------------------------------
 INSERT INTO site_settings (key, value) VALUES
   ('about_founder', '{"name":"Mamadou Cellou Kante","title":"Fondateur & CEO","image":"/Cellou.png","linkedinUrl":"https://www.linkedin.com/in/mamadou-cellou-kante","quote":"« Je m''appelle Mamadou Cellou Kante. J''aurais pu choisir la France, les États-Unis ou d''autres pays où l''informatique est plus avancée et davantage valorisée, comme l''ont fait beaucoup de mes promotionnaires. Mais j''ai décidé de rester en Guinée. Pourquoi ? Parce que je crois que la prochaine grande vague d''innovation viendra d''Afrique. »","story":["Né à Kamsar et diplômé en informatique à l''IPG-ISTI de Dakar. Administrateur réseaux et systèmes, certifié en cybersécurité, j''ai eu l''opportunité de travailler sur plusieurs projets d''infrastructure.","Ces expériences m''ont permis de constater une réalité frappante : malgré leur expertise et leur créativité, les talents africains restent trop souvent sous-évalués sur la scène internationale.","C''est de ce constat qu''est née cette vision. Avec LYNXA Tech, mon ambition est claire : créer un pont entre l''innovation africaine et les opportunités mondiales."],"tags":["Administrateur Réseaux & Systèmes","Certifié Cybersécurité","Entrepreneur Tech"]}'),
   -- "Startups Technologiques" (150+) et "Croissance Paiements Numériques" (15%)
   -- retirés faute de source fiable ; "Taux de Pénétration Internet" corrigé de
   -- 52% (introuvable) à 34% (DataReportal, Digital 2024: Guinée).
-  ('about_ecosystem_stats', '[{"label":"Taux de Pénétration Internet","value":"34%","source":"DataReportal, Digital 2024: Guinée","icon":"Wifi"},{"label":"Utilisateurs Mobiles","value":"14M","source":"DataReportal, Digital 2024: Guinée","icon":"Smartphone"}]'),
-  ('about_impact_metrics', '[{"current":"4","target":"25+","label":"Membres de l''équipe","icon":"Users"},{"current":"1","target":"20+","label":"Pays","icon":"MapPin"},{"current":"4","target":"500+","label":"Clients","icon":"Briefcase"}]')
+  ('about_ecosystem_stats', '[{"label":"Taux de Pénétration Internet","value":"34%","source":"DataReportal, Digital 2024: Guinée","icon":"Wifi"},{"label":"Utilisateurs Mobiles","value":"14M","source":"DataReportal, Digital 2024: Guinée","icon":"Smartphone"}]')
+  -- about_impact_metrics retiré le 2026-12-21 (lot groupe B) : la « Trajectoire
+  -- de croissance » faisait partie du bloc Vision 2030 retiré de /about.
 ON CONFLICT (key) DO NOTHING;
 
 -- -------------------------------------------------------
@@ -949,15 +931,14 @@ INSERT INTO site_settings (key, value) VALUES
     ]
   }'),
   ('office_details', '{
-    "address": "Quartier Almamya, Rue KA-028\nConakry, Guinée",
-    "coordinates": "9.5370,-13.6785",
+    "address": "Lambanyi, secteur Nérébouyi\nConakry, Guinée",
+    "coordinates": "",
     "phone": "+224 622 123 456",
     "email": "hello@lynxatech.gn",
     "timezone": "GMT+0 (Heure de Guinée)",
     "hours": {
-      "weekdays": "Lundi - Vendredi: 8:00 - 18:00",
-      "saturday": "Samedi: 9:00 - 14:00",
-      "sunday": "Dimanche: Fermé"
+      "weekdays": "Lundi à vendredi 8h30-17h30",
+      "saturday": "Samedi 9h-13h"
     },
     "facilities": [
       {"icon":"Car","label":"Parking Gratuit Disponible"},
@@ -967,11 +948,7 @@ INSERT INTO site_settings (key, value) VALUES
       {"icon":"Users","label":"Salles de Réunion"},
       {"icon":"Accessibility","label":"Accès pour Personnes à Mobilité Réduite"}
     ],
-    "directions": [
-      {"landmark":"De l''Aéroport de Conakry","instruction":"Prendre la nationale N1 vers le centre-ville, tourner à droite au rond-point d''Almamya, continuer sur 500m","duration":"25 minutes en voiture"},
-      {"landmark":"Du Palais du Peuple","instruction":"Prendre l''Avenue de la République vers le nord, tourner à gauche au carrefour d''Almamya","duration":"10 minutes en voiture"},
-      {"landmark":"Transport en Commun","instruction":"Prendre les bus ligne 12 ou 15 jusqu''à l''arrêt Almamya, marcher 200m vers la rue KA-028","duration":"45 minutes au total"}
-    ]
+    "directions": []
   }')
 ON CONFLICT (key) DO NOTHING;
 

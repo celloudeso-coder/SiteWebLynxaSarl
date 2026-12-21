@@ -2,12 +2,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import Icon from "../../../components/AppIcon";
 import { useSiteSettings, useHeroSection } from "../../../hooks/useContent";
+import { OPENING_HOURS } from "../../../data/office";
 
 const FALLBACK = {
   phone: "+224 614 666 680",
   email: "contact@lynxatech.com",
   address: "Conakry, République de Guinée",
-  hours: "Lun-Ven 8h-18h · Sam 9h-14h",
+  hours: OPENING_HOURS,
 };
 
 const ContactHero = () => {

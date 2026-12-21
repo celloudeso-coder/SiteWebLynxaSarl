@@ -84,18 +84,6 @@ export function usePortfolioInnovations() {
   return useAsync(() => cms.getPortfolioInnovations(), []);
 }
 
-export function useAboutRoadmapPhases() {
-  return useAsync(() => cms.getAboutRoadmapPhases(), []);
-}
-
-export function useAboutVisionPillars() {
-  return useAsync(() => cms.getAboutVisionPillars(), []);
-}
-
-export function useAboutImpactMetrics() {
-  return useAsync(() => cms.getAboutImpactMetrics(), []);
-}
-
 export function useAboutAdvantages() {
   return useAsync(() => cms.getAboutAdvantages(), []);
 }
