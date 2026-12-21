@@ -72,9 +72,51 @@ END
 $$;
 
 -- ---------------------------------------------------------------------
+-- Point 4. Adresse : Lambanyi remplace Almamya (office_details, lu par
+-- l'onglet « Localisation » de l'admin seulement). Les coordonnées GPS de
+-- Lambanyi restent À FOURNIR par Cellou : celles d'Almamya sont vidées,
+-- pas remplacées. Les trois itinéraires d'exemple menaient à Almamya : ils
+-- sont retirés. Chaque champ n'est touché que s'il porte encore Almamya.
+-- ---------------------------------------------------------------------
+DO $$
+DECLARE
+  v jsonb;
+  touched text[] := '{}';
+BEGIN
+  SELECT value INTO v FROM public.site_settings WHERE key = 'office_details';
+  IF NOT FOUND THEN
+    RAISE NOTICE '4. site_settings : clé office_details absente, rien à faire';
+    RETURN;
+  END IF;
+  IF v->>'address' ILIKE '%Almamya%' THEN
+    v := jsonb_set(v, '{address}', to_jsonb(E'Lambanyi, secteur Nérébouyi\nConakry, Guinée'::text));
+    touched := touched || 'address'::text;
+  END IF;
+  IF v->>'coordinates' = '9.5370,-13.6785' THEN
+    v := jsonb_set(v, '{coordinates}', to_jsonb(''::text));
+    touched := touched || 'coordinates'::text;
+  END IF;
+  IF (v->'directions')::text ILIKE '%Almamya%' THEN
+    v := jsonb_set(v, '{directions}', '[]'::jsonb);
+    touched := touched || 'directions'::text;
+  END IF;
+  IF cardinality(touched) = 0 THEN
+    RAISE NOTICE '4. office_details : plus aucune trace d''Almamya, rien à faire';
+  ELSE
+    UPDATE public.site_settings SET value = v, updated_at = now() WHERE key = 'office_details';
+    RAISE NOTICE '4. office_details : champs corrigés : %', array_to_string(touched, ', ');
+  END IF;
+END
+$$;
+
+-- ---------------------------------------------------------------------
 -- Contrôle après application (lecture seule, dans la même transaction).
 -- ---------------------------------------------------------------------
-SELECT key, value->'hours' AS horaires
+SELECT key,
+       value->'hours'       AS horaires,
+       value->>'address'    AS adresse,
+       value->>'coordinates' AS coordonnees,
+       jsonb_array_length(coalesce(value->'directions', '[]'::jsonb)) AS itineraires
 FROM public.site_settings
 WHERE key IN ('contact', 'office_details')
 ORDER BY key;

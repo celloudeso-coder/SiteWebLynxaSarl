@@ -80,7 +80,6 @@ const ContactMultiChannelConnection = () => {
                       {contact.email || "contact@lynxatech.com"}
                     </a>
                   </div>
-                  {/* <div>Quartier Almamya, Conakry</div> */}
                 </div>
               </div>
 

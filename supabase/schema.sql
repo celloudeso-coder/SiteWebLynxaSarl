@@ -931,8 +931,8 @@ INSERT INTO site_settings (key, value) VALUES
     ]
   }'),
   ('office_details', '{
-    "address": "Quartier Almamya, Rue KA-028\nConakry, Guinée",
-    "coordinates": "9.5370,-13.6785",
+    "address": "Lambanyi, secteur Nérébouyi\nConakry, Guinée",
+    "coordinates": "",
     "phone": "+224 622 123 456",
     "email": "hello@lynxatech.gn",
     "timezone": "GMT+0 (Heure de Guinée)",
@@ -948,11 +948,7 @@ INSERT INTO site_settings (key, value) VALUES
       {"icon":"Users","label":"Salles de Réunion"},
       {"icon":"Accessibility","label":"Accès pour Personnes à Mobilité Réduite"}
     ],
-    "directions": [
-      {"landmark":"De l''Aéroport de Conakry","instruction":"Prendre la nationale N1 vers le centre-ville, tourner à droite au rond-point d''Almamya, continuer sur 500m","duration":"25 minutes en voiture"},
-      {"landmark":"Du Palais du Peuple","instruction":"Prendre l''Avenue de la République vers le nord, tourner à gauche au carrefour d''Almamya","duration":"10 minutes en voiture"},
-      {"landmark":"Transport en Commun","instruction":"Prendre les bus ligne 12 ou 15 jusqu''à l''arrêt Almamya, marcher 200m vers la rue KA-028","duration":"45 minutes au total"}
-    ]
+    "directions": []
   }')
 ON CONFLICT (key) DO NOTHING;
 

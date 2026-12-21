@@ -3,7 +3,7 @@ import { getContactFormConfig, saveContactFormConfig, getOfficeDetails, saveOffi
 import { FormField, TextInput, TextArea } from "../components/FormField";
 import SaveButton from "../components/SaveButton";
 import { Plus, Trash2, Phone, FileText, MapPin } from "lucide-react";
-import { OPENING_HOURS_WEEKDAYS, OPENING_HOURS_SATURDAY } from "../../../data/office";
+import { OPENING_HOURS_WEEKDAYS, OPENING_HOURS_SATURDAY, OFFICE_ADDRESS, OFFICE_COORDINATES } from "../../../data/office";
 import { BUDGET_BRACKETS } from "../../../data/pricing";
 import { alertAdminError } from "../../../lib/errorMessages";
 
@@ -29,8 +29,8 @@ const STATIC_FORM_CONFIG = {
 };
 
 const STATIC_OFFICE = {
-  address: "Lambanyi, secteur Nérébouyi\nConakry, Guinée",
-  coordinates: "9.5370,-13.6785",
+  address: OFFICE_ADDRESS,
+  coordinates: OFFICE_COORDINATES,
   phone: "+224 614 666 680",
   email: "contact@lynxatech.com",
   timezone: "GMT+0 (Heure de Guinée)",
@@ -46,11 +46,8 @@ const STATIC_OFFICE = {
     { icon: "Users",         label: "Salles de Réunion" },
     { icon: "Accessibility", label: "Accès pour Personnes à Mobilité Réduite" },
   ],
-  directions: [
-    { landmark: "De l'Aéroport de Conakry", instruction: "Prendre la nationale N1 vers le centre-ville...", duration: "25 minutes en voiture" },
-    { landmark: "Du Palais du Peuple",      instruction: "Prendre l'Avenue de la République vers le nord...", duration: "10 minutes en voiture" },
-    { landmark: "Transport en Commun",      instruction: "Prendre les bus ligne 12 ou 15 jusqu'à l'arrêt Almamya...", duration: "45 minutes au total" },
-  ],
+  // Itinéraires d'exemple retirés : ils menaient à l'ancienne adresse.
+  directions: [],
 };
 
 // ── Option list editor (for inquiry_types, budget_ranges, contact_methods) ───
@@ -255,7 +252,7 @@ function LocalisationTab() {
             <TextArea value={office.address || ""} onChange={(v) => set("address", v)} rows={2} placeholder="Rue, Quartier\nVille, Pays" />
           </FormField>
           <FormField label="Coordonnées GPS (lat,lng)">
-            <TextInput value={office.coordinates || ""} onChange={(v) => set("coordinates", v)} placeholder="9.5370,-13.6785" />
+            <TextInput value={office.coordinates || ""} onChange={(v) => set("coordinates", v)} placeholder="latitude,longitude" />
           </FormField>
           <FormField label="Téléphone">
             <TextInput value={office.phone || ""} onChange={(v) => set("phone", v)} placeholder="+224 614 666 680" />
