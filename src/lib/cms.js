@@ -712,41 +712,7 @@ export async function deleteAboutAdvantage(id) {
   return deleteRow("about_advantages", id);
 }
 
-// ─── About — Vision Pillars ───────────────────────────────────────────────────
-
-export async function getAboutVisionPillars(activeOnly = true) {
-  return fetchTable("about_vision_pillars", {
-    orderBy: "sort_order",
-    filters: activeOnly ? { active: true } : {},
-  });
-}
-
-export async function saveAboutVisionPillar(item) {
-  return upsertRow("about_vision_pillars", item);
-}
-
-export async function deleteAboutVisionPillar(id) {
-  return deleteRow("about_vision_pillars", id);
-}
-
-// ─── About — Roadmap Phases ───────────────────────────────────────────────────
-
-export async function getAboutRoadmapPhases(activeOnly = true) {
-  return fetchTable("about_roadmap_phases", {
-    orderBy: "sort_order",
-    filters: activeOnly ? { active: true } : {},
-  });
-}
-
-export async function saveAboutRoadmapPhase(item) {
-  return upsertRow("about_roadmap_phases", item);
-}
-
-export async function deleteAboutRoadmapPhase(id) {
-  return deleteRow("about_roadmap_phases", id);
-}
-
-// ─── About — Settings (Founder, Ecosystem Stats, Impact Metrics) ─────────────
+// ─── About — Settings (Founder, Ecosystem Stats) ─────────────────────────────
 
 export async function getAboutFounder() {
   const s = await getSettings();
@@ -764,15 +730,6 @@ export async function getAboutEcosystemStats() {
 
 export async function saveAboutEcosystemStats(data) {
   return saveSetting("about_ecosystem_stats", data);
-}
-
-export async function getAboutImpactMetrics() {
-  const s = await getSettings();
-  return s.about_impact_metrics ?? null;
-}
-
-export async function saveAboutImpactMetrics(data) {
-  return saveSetting("about_impact_metrics", data);
 }
 
 // ─── Media Upload ─────────────────────────────────────────────────────────────

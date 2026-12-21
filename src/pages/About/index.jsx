@@ -8,7 +8,6 @@ import CompanyTimeline from "./components/CompanyTimeline";
 import TeamSpotlight from "./components/TeamSpotlight";
 import WhyGuinea from "./components/WhyGuinea";
 import CompanyValues from "./components/CompanyValues";
-import VisionRoadmap from "./components/VisionRoadmap";
 import Icon from "../../components/AppIcon";
 import { useSiteSettings } from "../../hooks/useContent";
 
@@ -120,7 +119,6 @@ const AboutInnovationStoryVision = () => {
         <TeamSpotlight />
         <WhyGuinea />
         <CompanyValues />
-        <VisionRoadmap />
 
         {/* ── Final CTA ── */}
         <section className="py-20 bg-white">
