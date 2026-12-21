@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS site_settings (
 
 -- Données initiales
 INSERT INTO site_settings (key, value) VALUES
-  ('contact', '{"phone": "+224 614 666 680", "email": "contact@lynxatech.com", "address": "Conakry, République de Guinée", "hours": "Lun-Ven 8h-18h, Sam 9h-14h"}'),
+  ('contact', '{"phone": "+224 614 666 680", "email": "contact@lynxatech.com", "address": "Conakry, République de Guinée", "hours": "Lundi à vendredi 8h30-17h30, samedi 9h-13h"}'),
   ('social', '{"linkedin": "https://linkedin.com/company/lynxatech", "twitter": "https://twitter.com/LynxaTechGuinea", "facebook": "https://facebook.com/LynxaTechGuinea"}'),
   ('company', '{"name": "Lynxa Tech Guinea", "tagline": "Innovation Sans Frontières", "description": "Construire l''avenir technologique de la Guinée vers le monde."}')
 ON CONFLICT (key) DO NOTHING;
@@ -937,9 +937,8 @@ INSERT INTO site_settings (key, value) VALUES
     "email": "hello@lynxatech.gn",
     "timezone": "GMT+0 (Heure de Guinée)",
     "hours": {
-      "weekdays": "Lundi - Vendredi: 8:00 - 18:00",
-      "saturday": "Samedi: 9:00 - 14:00",
-      "sunday": "Dimanche: Fermé"
+      "weekdays": "Lundi à vendredi 8h30-17h30",
+      "saturday": "Samedi 9h-13h"
     },
     "facilities": [
       {"icon":"Car","label":"Parking Gratuit Disponible"},

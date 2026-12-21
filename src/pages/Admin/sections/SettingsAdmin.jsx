@@ -3,6 +3,7 @@ import { getSettings, saveSetting } from "../../../lib/cms";
 import { FormField, TextInput, TextArea } from "../components/FormField";
 import SaveButton from "../components/SaveButton";
 import { alertAdminError } from "../../../lib/errorMessages";
+import { OPENING_HOURS } from "../../../data/office";
 
 export default function SettingsAdmin() {
   const [contact, setContact] = useState({});
@@ -78,7 +79,7 @@ export default function SettingsAdmin() {
             <TextInput value={contact.address} onChange={(v) => setContact((p) => ({ ...p, address: v }))} placeholder="Conakry, République de Guinée" />
           </FormField>
           <FormField label="Horaires d'ouverture">
-            <TextInput value={contact.hours} onChange={(v) => setContact((p) => ({ ...p, hours: v }))} placeholder="Lun-Ven 8h-18h, Sam 9h-14h" />
+            <TextInput value={contact.hours} onChange={(v) => setContact((p) => ({ ...p, hours: v }))} placeholder={OPENING_HOURS} />
           </FormField>
         </div>
         <div className="flex justify-end">

@@ -6,6 +6,7 @@ import JoinUsProcess from "./components/joinus-process";
 import JoinUsOpenings from "./components/joinus-openings";
 import JoinUsForm from "./components/joinUs-form";
 import { useSiteSettings } from "../../hooks/useContent";
+import { OPENING_HOURS } from "../../data/office";
 
 const JoinUsPage = () => {
   const { data: settings } = useSiteSettings();
@@ -76,15 +77,7 @@ const JoinUsPage = () => {
               <div>
                 <h4 className="font-semibold mb-4">Heures d'Ouverture</h4>
                 <div className="space-y-2 text-sm text-white/80">
-                  {contact.hours ? (
-                    <div>{contact.hours}</div>
-                  ) : (
-                    <>
-                      <div>Lun-Ven : 8h-18h</div>
-                      <div>Samedi : 9h-14h</div>
-                      <div>Dimanche : Fermé</div>
-                    </>
-                  )}
+                  <div>{contact.hours || OPENING_HOURS}</div>
                   <div className="text-primary">GMT+0 (Heure de Guinée)</div>
                 </div>
               </div>

@@ -3,6 +3,7 @@ import { getContactFormConfig, saveContactFormConfig, getOfficeDetails, saveOffi
 import { FormField, TextInput, TextArea } from "../components/FormField";
 import SaveButton from "../components/SaveButton";
 import { Plus, Trash2, Phone, FileText, MapPin } from "lucide-react";
+import { OPENING_HOURS_WEEKDAYS, OPENING_HOURS_SATURDAY } from "../../../data/office";
 import { BUDGET_BRACKETS } from "../../../data/pricing";
 import { alertAdminError } from "../../../lib/errorMessages";
 
@@ -34,9 +35,8 @@ const STATIC_OFFICE = {
   email: "contact@lynxatech.com",
   timezone: "GMT+0 (Heure de Guinée)",
   hours: {
-    weekdays: "Lundi - Vendredi: 8:00 - 18:00",
-    saturday: "Samedi: 9:00 - 14:00",
-    sunday: "Dimanche: Fermé",
+    weekdays: OPENING_HOURS_WEEKDAYS,
+    saturday: OPENING_HOURS_SATURDAY,
   },
   facilities: [
     { icon: "Car",           label: "Parking Gratuit Disponible" },
@@ -272,15 +272,12 @@ function LocalisationTab() {
       {/* Horaires */}
       <div className="bg-white rounded-xl border border-gray-200 p-4">
         <p className="text-sm font-semibold text-gray-800 mb-3">Horaires d'ouverture</p>
-        <div className="grid sm:grid-cols-3 gap-3">
-          <FormField label="Lun – Ven">
-            <TextInput value={hours.weekdays || ""} onChange={(v) => setHours("weekdays", v)} placeholder="Lundi - Vendredi: 8:00 - 18:00" />
+        <div className="grid sm:grid-cols-2 gap-3">
+          <FormField label="Lundi à vendredi">
+            <TextInput value={hours.weekdays || ""} onChange={(v) => setHours("weekdays", v)} placeholder={OPENING_HOURS_WEEKDAYS} />
           </FormField>
           <FormField label="Samedi">
-            <TextInput value={hours.saturday || ""} onChange={(v) => setHours("saturday", v)} placeholder="Samedi: 9:00 - 14:00" />
-          </FormField>
-          <FormField label="Dimanche">
-            <TextInput value={hours.sunday || ""} onChange={(v) => setHours("sunday", v)} placeholder="Dimanche: Fermé" />
+            <TextInput value={hours.saturday || ""} onChange={(v) => setHours("saturday", v)} placeholder={OPENING_HOURS_SATURDAY} />
           </FormField>
         </div>
       </div>
