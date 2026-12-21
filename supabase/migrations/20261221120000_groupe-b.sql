@@ -143,6 +143,8 @@ $$;
 -- Point 11. Titres de l'équipe (team_members.role), décision de Cellou du
 -- 2026-12-21. Aucun autre titre n'est touché. Chaque nom doit exister
 -- exactement une fois, orthographe comprise : sinon le script refuse.
+-- Nom relevé en production le 2026-12-21 (page /about prérendue) :
+-- « Mohamed Dembele », sans accents. Seul le titre change, pas le nom.
 -- ---------------------------------------------------------------------
 DO $$
 DECLARE
@@ -152,7 +154,7 @@ DECLARE
 BEGIN
   FOR t IN
     SELECT * FROM (VALUES
-      ('Mohamed Dembélé',  'Responsable Marketing et Commercial'),
+      ('Mohamed Dembele',  'Responsable Marketing et Commercial'),
       ('Bandiougou Keita', 'Co-gérant')
     ) AS v(member_name, new_role)
   LOOP
@@ -188,7 +190,7 @@ WHERE title ILIKE '%Hébergement%' OR description ILIKE '%Francfort%';
 
 SELECT name, role
 FROM public.team_members
-WHERE name IN ('Mohamed Dembélé', 'Bandiougou Keita')
+WHERE name IN ('Mohamed Dembele', 'Bandiougou Keita')
 ORDER BY name;
 
 COMMIT;
