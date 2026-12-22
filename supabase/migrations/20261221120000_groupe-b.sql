@@ -1,7 +1,10 @@
--- NON APPLIQUÉ. À exécuter par Cellou dans l'éditeur SQL Supabase, après
--- la sauvegarde vérifiée (docs/PROTOCOLE-TRAVAIL-LYNXA.md, section 9), en un
--- seul bloc. Une fois appliqué, remplacer cette ligne par « APPLIQUÉ EN
--- PRODUCTION le <date> », comme pour les autres scripts du dossier.
+-- APPLIQUÉ EN PRODUCTION le 2026-12-21
+-- Par Mamadou Cellou Kanté, éditeur SQL Supabase, vers 23h55, en une seule
+-- exécution, après sauvegarde des tables site_settings, trust_security_items
+-- et team_members (07-ARCHIVES/SAUVEGARDES/2026-12-21_avant-groupe-b).
+-- Contrôle final : Bandiougou Keita « Co-gérant », Mohamed Dembele
+-- « Responsable Marketing et Commercial ». Publication du site à 23h59.
+-- NE PAS RELANCER.
 --
 -- Données du CMS du lot « groupe B » (décisions de Cellou du 2026-12-21).
 -- Aucune table, aucune colonne n'est créée, modifiée ni supprimée : le
